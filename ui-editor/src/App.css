@@ -1,0 +1,113 @@
+.app-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+}
+
+h1 {
+  margin: 0;
+  color: #333;
+}
+
+.save-btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.save-btn:hover {
+  background-color: #45a049;
+}
+
+.node {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 6px;
+  position: relative;
+}
+
+.expression-node {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+}
+
+.literal-node {
+  background-color: #e3f2fd;
+  border: 1px solid #90caf9;
+}
+
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.node-type {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #666;
+  font-weight: bold;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #ff5252;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+.delete-btn:hover {
+  color: #d32f2f;
+}
+
+.node-content input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.node-children {
+  margin-left: 20px;
+  padding-left: 10px;
+  border-left: 2px solid #eee;
+}
+
+.add-buttons {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.add-buttons button {
+  background-color: #fff;
+  border: 1px dashed #aaa;
+  color: #555;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.add-buttons button:hover {
+  background-color: #f0f0f0;
+  border-color: #888;
+}
