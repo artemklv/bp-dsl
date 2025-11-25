@@ -19,11 +19,11 @@ function App() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(graph)
     })
-    .then(res => {
+      .then(res => {
         if (res.ok) alert('Saved successfully!');
         else alert('Failed to save');
-    })
-    .catch(err => alert('Error saving: ' + err));
+      })
+      .catch(err => alert('Error saving: ' + err));
   };
 
   const updateLiteral = (path: number[], newContent: string) => {
@@ -46,9 +46,9 @@ function App() {
     for (const index of path) {
       current = current.children![index];
     }
-    
+
     if (!current.children) current.children = [];
-    
+
     if (type === 'literal') {
       current.children.push({ value: { content: 'New Literal' } });
     } else {
@@ -62,12 +62,12 @@ function App() {
     const newGraph = JSON.parse(JSON.stringify(graph));
     const parentPath = path.slice(0, -1);
     const childIndex = path[path.length - 1];
-    
+
     let current: any = newGraph;
     for (const index of parentPath) {
       current = current.children![index];
     }
-    
+
     if (current.children) {
       current.children.splice(childIndex, 1);
     }
@@ -90,9 +90,9 @@ function App() {
 
         {isLiteral && (
           <div className="node-content">
-            <input 
-              type="text" 
-              value={(node as unknown as LiteralNode).value.content} 
+            <input
+              type="text"
+              value={(node as unknown as LiteralNode).value.content}
               onChange={(e) => updateLiteral(path, e.target.value)}
             />
           </div>

@@ -9,12 +9,14 @@ import org.springframework.web.bind.annotation.*
 class GraphController {
 
     // Mock store
-    private var root: BaseNode = SimpleExpressionNode(
-        children = arrayOf(
-            SimpleLiteralNode(LiteralValue("Hello")),
-            SimpleLiteralNode(LiteralValue("World"))
-        )
-    )
+    private var root: BaseNode =
+            SimpleExpressionNode(
+                    children =
+                            arrayOf(
+                                    SimpleLiteralNode(LiteralValue("Hello")),
+                                    SimpleLiteralNode(LiteralValue("World"))
+                            )
+            )
 
     @GetMapping
     fun getGraph(): BaseNode {

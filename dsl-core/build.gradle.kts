@@ -1,13 +1,10 @@
-plugins {
-    kotlin("multiplatform")
-}
+plugins { kotlin("multiplatform") }
 
 group = "com.example.bpdsl"
+
 version = "1.0-SNAPSHOT"
 
-repositories {
-    mavenCentral()
-}
+repositories { mavenCentral() }
 
 kotlin {
     jvm()
@@ -17,13 +14,9 @@ kotlin {
         useEsModules()
         generateTypeScriptDefinitions()
     }
-    
+
     sourceSets {
-        val commonMain by getting {
-            dependencies {
-                implementation(kotlin("stdlib-common"))
-            }
-        }
+        val commonMain by getting { dependencies { implementation(kotlin("stdlib-common")) } }
         val commonTest by getting {
             dependencies {
                 implementation(kotlin("test-common"))

@@ -6,11 +6,10 @@ plugins {
 }
 
 group = "com.example.bpdsl"
+
 version = "0.0.1-SNAPSHOT"
 
-repositories {
-    mavenCentral()
-}
+repositories { mavenCentral() }
 
 dependencies {
     implementation(project(":dsl-core"))
@@ -21,7 +20,5 @@ dependencies {
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
-    kotlinOptions {
-        jvmTarget = "21"
-    }
+    kotlinOptions { jvmTarget = "21" }
 }
