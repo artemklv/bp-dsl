@@ -22,8 +22,8 @@ class JacksonConfig {
 
     @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
     @JsonSubTypes(
-        JsonSubTypes.Type(value = SimpleExpressionNode::class),
-        JsonSubTypes.Type(value = SimpleLiteralNode::class)
+            JsonSubTypes.Type(value = SimpleExpressionNode::class),
+            JsonSubTypes.Type(value = SimpleLiteralNode::class)
     )
     interface BaseNodeMixin
 }

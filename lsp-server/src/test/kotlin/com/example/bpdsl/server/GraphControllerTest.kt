@@ -20,19 +20,17 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
-    JsonSubTypes.Type(SimpleExpressionNode::class),
-    JsonSubTypes.Type(SimpleLiteralNode::class)
+        JsonSubTypes.Type(SimpleExpressionNode::class),
+        JsonSubTypes.Type(SimpleLiteralNode::class)
 )
 interface BaseNodeMixIn
 
 @WebMvcTest(GraphController::class)
 class GraphControllerTest {
 
-    @Autowired
-    private lateinit var mockMvc: MockMvc
+    @Autowired private lateinit var mockMvc: MockMvc
 
-    @Autowired
-    private lateinit var objectMapper: ObjectMapper
+    @Autowired private lateinit var objectMapper: ObjectMapper
 
     @BeforeEach
     fun setup() {
@@ -42,31 +40,34 @@ class GraphControllerTest {
     @Test
     fun `getGraph returns initial graph`() {
         mockMvc.perform(get("/api/graph"))
-            .andExpect(status().isOk)
-            .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-            // We could verify the JSON structure here, but for now just checking status and content type is a good start.
-            // The initial graph is hardcoded in the controller.
+                .andExpect(status().isOk)
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+        // We could verify the JSON structure here, but for now just checking status and content
+        // type is a good start.
+        // The initial graph is hardcoded in the controller.
     }
 
     @Test
     fun `updateGraph updates the graph`() {
-        val newGraph = SimpleExpressionNode(
-            children = arrayOf(
-                SimpleLiteralNode(LiteralValue("New")),
-                SimpleLiteralNode(LiteralValue("Graph"))
-            )
-        )
+        val newGraph =
+                SimpleExpressionNode(
+                        children =
+                                arrayOf(
+                                        SimpleLiteralNode(LiteralValue("New")),
+                                        SimpleLiteralNode(LiteralValue("Graph"))
+                                )
+                )
 
         mockMvc.perform(
-            post("/api/graph")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(newGraph))
-        )
-            .andExpect(status().isOk)
+                        post("/api/graph")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(objectMapper.writeValueAsString(newGraph))
+                )
+                .andExpect(status().isOk)
 
         // Verify the update by fetching it again
         mockMvc.perform(get("/api/graph"))
-            .andExpect(status().isOk)
-            .andExpect(content().json(objectMapper.writeValueAsString(newGraph)))
+                .andExpect(status().isOk)
+                .andExpect(content().json(objectMapper.writeValueAsString(newGraph)))
     }
 }
