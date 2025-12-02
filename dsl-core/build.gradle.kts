@@ -19,11 +19,12 @@ kotlin {
         val commonMain by getting { dependencies { implementation(kotlin("stdlib-common")) } }
         val commonTest by getting {
             dependencies {
-                implementation(kotlin("test-common"))
-                implementation(kotlin("test-annotations-common"))
+                implementation(kotlin("test"))
             }
         }
         val jvmMain by getting
+        val jvmTest by getting
         val jsMain by getting
+        val jsTest by getting
     }
 }
