@@ -2,7 +2,7 @@ package com.example.bpdsl.server
 
 import com.example.bpdsl.BaseNode
 import com.example.bpdsl.LiteralValue
-import com.example.bpdsl.SimpleExpressionNode
+import com.example.bpdsl.SimpleStatementNode
 import com.example.bpdsl.SimpleLiteralNode
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
@@ -20,7 +20,7 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
-        JsonSubTypes.Type(SimpleExpressionNode::class),
+        JsonSubTypes.Type(SimpleStatementNode::class),
         JsonSubTypes.Type(SimpleLiteralNode::class)
 )
 interface BaseNodeMixIn
@@ -50,7 +50,7 @@ class GraphControllerTest {
     @Test
     fun `updateGraph updates the graph`() {
         val newGraph =
-                SimpleExpressionNode(
+                SimpleStatementNode(
                         children =
                                 arrayOf(
                                         SimpleLiteralNode(LiteralValue("New")),

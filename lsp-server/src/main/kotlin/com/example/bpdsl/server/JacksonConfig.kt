@@ -1,7 +1,7 @@
 package com.example.bpdsl.server
 
 import com.example.bpdsl.BaseNode
-import com.example.bpdsl.SimpleExpressionNode
+import com.example.bpdsl.SimpleStatementNode
 import com.example.bpdsl.SimpleLiteralNode
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
@@ -22,7 +22,7 @@ class JacksonConfig {
 
     @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
     @JsonSubTypes(
-            JsonSubTypes.Type(value = SimpleExpressionNode::class),
+            JsonSubTypes.Type(value = SimpleStatementNode::class),
             JsonSubTypes.Type(value = SimpleLiteralNode::class)
     )
     interface BaseNodeMixin

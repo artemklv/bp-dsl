@@ -10,7 +10,7 @@ class GraphController {
 
     // Mock store
     private var root: BaseNode =
-            SimpleExpressionNode(
+            SimpleStatementNode(
                     children =
                             arrayOf(
                                     SimpleLiteralNode(LiteralValue("Hello")),
@@ -24,7 +24,7 @@ class GraphController {
     }
 
     @PostMapping
-    fun updateGraph(@RequestBody newGraph: SimpleExpressionNode) {
+    fun updateGraph(@RequestBody newGraph: SimpleStatementNode) {
         // In a real app, we'd need proper polymorphic deserialization configuration
         // For this mock, we accept SimpleExpressionNode
         root = newGraph

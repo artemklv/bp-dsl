@@ -28,7 +28,7 @@ class AstWalker {
     fun findNodeByPath(ast: BaseNode, path: NodePath): BaseNode? {
         var current: BaseNode = ast
         for (index in path) {
-            if (current is ExpressionNode && index in current.children.indices) {
+            if (current is StatementNode && index in current.children.indices) {
                 current = current.children[index]
             } else {
                 return null
@@ -56,7 +56,7 @@ class AstWalker {
 
         val parentPath = path.dropLast(1)
         val parent = findNodeByPath(ast, parentPath) ?: return emptyList()
-        if (parent !is ExpressionNode) return parentPath
+        if (parent !is StatementNode) return parentPath
 
         val idx = path.lastOrNull() ?: return emptyList()
         if (idx < 0 || idx >= parent.children.size) return emptyList()
@@ -65,7 +65,7 @@ class AstWalker {
         if (idx < parent.children.size - 1) {
             val nextPath = parentPath.toMutableList().apply { add(idx + 1) }
             var node = findNodeByPath(ast, nextPath) ?: return emptyList()
-            while (node is ExpressionNode && node.children.isNotEmpty()) {
+            while (node is StatementNode && node.children.isNotEmpty()) {
                 nextPath.add(0)
                 node = findNodeByPath(ast, nextPath) ?: break
             }

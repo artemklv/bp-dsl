@@ -18,8 +18,8 @@ class AstWalkerTest {
     /**
      * Helper to create an expression node with children.
      */
-    private fun expr(vararg children: BaseNode): SimpleExpressionNode {
-        return SimpleExpressionNode(arrayOf(*children))
+    private fun expr(vararg children: BaseNode): SimpleStatementNode {
+        return SimpleStatementNode(arrayOf(*children))
     }
 
     @Test

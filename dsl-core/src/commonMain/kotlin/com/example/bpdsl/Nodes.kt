@@ -9,7 +9,7 @@ typealias NodePath = List<Int>
 @OptIn(ExperimentalJsExport::class)
 @JsExport
 interface NodeVisitor<T> {
-    fun visitExpression(node: ExpressionNode): T
+    fun visitExpression(node: StatementNode): T
     fun visitLiteral(node: LiteralNode): T
 }
 
@@ -21,7 +21,7 @@ interface BaseNode {
 
 @OptIn(ExperimentalJsExport::class)
 @JsExport
-interface ExpressionNode : BaseNode {
+interface StatementNode : BaseNode {
     val children: Array<BaseNode>
 }
 
@@ -37,7 +37,7 @@ interface LiteralNode : BaseNode {
 
 @OptIn(ExperimentalJsExport::class)
 @JsExport
-data class SimpleExpressionNode(override val children: Array<BaseNode>) : ExpressionNode {
+data class SimpleStatementNode(override val children: Array<BaseNode>) : StatementNode {
     override fun <T> accept(visitor: NodeVisitor<T>): T {
         return visitor.visitExpression(this)
     }
@@ -55,7 +55,7 @@ data class SimpleLiteralNode(override val value: LiteralValue) : LiteralNode {
 @OptIn(ExperimentalJsExport::class)
 @JsExport
 class StringInterpreter : NodeVisitor<String> {
-    override fun visitExpression(node: ExpressionNode): String {
+    override fun visitExpression(node: StatementNode): String {
         val childResults = node.children.map { it.accept(this) }
         return "(${childResults.joinToString(" ")})"
     }
@@ -69,7 +69,7 @@ class StringInterpreter : NodeVisitor<String> {
 @OptIn(ExperimentalJsExport::class)
 @JsExport
 class NumericEvaluator : NodeVisitor<Double> {
-    override fun visitExpression(node: ExpressionNode): Double {
+    override fun visitExpression(node: StatementNode): Double {
         // Example: sum all child values
         return node.children.sumOf { it.accept(this) }
     }
